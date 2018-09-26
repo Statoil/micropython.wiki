@@ -29,5 +29,11 @@ def interrupt(p):
 button.irq(trigger=Pin.IRQ_FALLING, handler=interrupt)
 ```
 
+3 files were downloaded from https://github.com/rdagger/micropython-ssd1351 and transferred to the controller using amps.
 
+ampy -b 115200 -p /dev/tty.SLAB_USBtoUART put ssd1351.py
+ampy -b 115200 -p /dev/tty.SLAB_USBtoUART mkdir fonts
+ampy -b 115200 -p /dev/tty.SLAB_USBtoUART put Bally7x9.c fonts/Bally7x9.c
+ampy -b 115200 -p /dev/tty.SLAB_USBtoUART put xglcd_font.py
 
+We installed ampy using ```pip install adafruit-ampy```

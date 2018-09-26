@@ -31,7 +31,7 @@ def writer(p):
 button.irq(trigger=Pin.IRQ_FALLING, handler=writer)
 ```
 
-3 files were downloaded from [https://github.com/rdagger/micropython-ssd1351](ssd1351) and transferred to the controller using amps.
+3 files were downloaded from [ssd1351](https://github.com/rdagger/micropython-ssd1351) and transferred to the controller using amps.
 
 ```bash
 ampy -b 115200 -p /dev/tty.SLAB_USBtoUART put ssd1351.py

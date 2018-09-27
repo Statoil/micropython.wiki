@@ -1,0 +1,2 @@
+TTGO T8 v1.1
+[Product page](https://www.aliexpress.com/item/TTGO-T8-V1-3-ESP32-4MB-PSRAM-TF-CARD-3D-ANTENNA-WiFi-bluetooth-ESP32-WROVER-Micropython/32851423415.html?spm=a2g0s.9042311.0.0.25ed4c4d4dcU0S)

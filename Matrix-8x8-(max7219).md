@@ -1,6 +1,9 @@
 Download [max7219.py](https://github.com/mcauser/micropython-max7219/blob/master/max7219.py).
 
-Copy file with `ampy`
+Copy file with `ampy`:
+```
+sudo ampy -b 115200 -p /dev/ttyUSB0 put max7219.py
+```
 
 Connect
 * `mosi=din=D23` (master out, slave in)

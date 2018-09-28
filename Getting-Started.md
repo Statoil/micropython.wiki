@@ -1,3 +1,10 @@
+## Connecting
+
+### Serial
+
+- [Pycharm Plugin](https://blog.jetbrains.com/pycharm/2018/01/micropython-plugin-for-pycharm/)
+- Putty
+- [Picocom](https://github.com/npat-efault/picocom) (Debian OS)
 
 ### Wifi
 

@@ -1,3 +1,5 @@
+Make sure your device is flashed and works, see [[the flashing page|Flashing the microcontroller]].
+
 ## Connecting
 
 ### Serial

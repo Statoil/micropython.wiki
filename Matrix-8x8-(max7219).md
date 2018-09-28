@@ -51,13 +51,15 @@ for i in range(10):
 
 Scrolling text
 ```python
-x = 40
+TEXT = 'Equinor Developer Conference 2018'.upper()
+WIDTH = 8*4
+x = WIDTH + 2
 while True:
-    time.sleep(0.03)
+    time.sleep(0.01)
     display.fill(0)
     x -= 1
-    if x < -140:
-        x = 40
-    display.text('Equinor Developer Conference'.upper(), x, 0, 1)
+    if x < -260:
+        x = WIDTH + 2
+    display.text(TEXT, x, 0, 1)
     display.show()
 ```

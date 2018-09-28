@@ -49,17 +49,26 @@ for i in range(10):
                 time.sleep(0.1)
 ```
 
-Scrolling text
+
+## Scrolling text
+
+Scrolling text function:
 ```python
-TEXT = 'Equinor Developer Conference 2018'.upper()
-WIDTH = 8*4
-x = WIDTH + 2
-while True:
-    time.sleep(0.01)
-    display.fill(0)
-    x -= 1
-    if x < -260:
-        x = WIDTH + 2
-    display.text(TEXT, x, 0, 1)
-    display.show()
+def scroll(text):
+    WIDTH = 8*4
+    x = WIDTH + 2
+    while True:
+        time.sleep(0.01)
+        display.fill(0)
+        x -= 1
+        if x < - (8*len(text)):
+            x = WIDTH + 2
+        display.text(text, x, 0, 1)
+        display.show()
+```
+
+run with
+```python
+scroll('Equinor Developer Conference 2018'.upper())
+scroll('EDC 2018')
 ```

@@ -72,3 +72,24 @@ run with
 scroll('Equinor Developer Conference 2018'.upper())
 scroll('EDC 2018')
 ```
+
+## Gravity
+```python
+def jump(text):
+    y = -2
+    velocity = 0
+    while True:
+        print('%.2f\t%.2f' % (y, velocity))
+        y += -velocity
+        inty = int(round(y))
+        velocity -= 0.00981
+        if inty > 26:
+            velocity = -velocity*.9
+            inty = y = 26
+        time.sleep(0.01)
+        display.fill(0)
+        display.text(text, inty, 0, 1)
+        display.show()
+
+jump('.')
+```

@@ -50,7 +50,7 @@ for i in range(10):
 ```
 
 Scrolling text
-```
+```python
 x = 40
 while True:
     time.sleep(0.03)
@@ -58,6 +58,6 @@ while True:
     x -= 1
     if x < -140:
         x = 40
-    display.text('Viten filmfestival'.upper(), x, 0, 1)
+    display.text('Equinor Developer Conference'.upper(), x, 0, 1)
     display.show()
 ```

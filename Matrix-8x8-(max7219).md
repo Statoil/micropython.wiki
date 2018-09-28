@@ -12,16 +12,21 @@ Connect
 * `miso` is not in use
 
 ```python
-
 import max7219
 import time
 from machine import Pin, SPI
-spi = SPI(-1, 10000000, miso=Pin(19), mosi=Pin(23), sck=Pin(18))
-display = max7219.Matrix8x8(spi, Pin(27), 4)
+
+MISO = Pin(16)  # not in use -- master in slave out
+MOSI = Pin(23)  # master out slave in
+SCK  = Pin(18)  # clock
+CS   = Pin(27)  # cable select
+
+spi  = SPI(-1, 10000000, miso=MISO, mosi=MOSI, sck=SCK)
+display = max7219.Matrix8x8(spi, CS, 4)
 
 display.brightness(15)
 display.fill(0)
-display.text('1234',0,0,1)
+display.text('1234', 0, 0, 1)
 display.show()
 ```
 
@@ -42,4 +47,17 @@ for i in range(10):
                 text = '{}{}{}{}'.format(i,j,k,l)
                 write(display, text)
                 time.sleep(0.1)
+```
+
+Scrolling text
+```
+x = 40
+while True:
+    time.sleep(0.03)
+    display.fill(0)
+    x -= 1
+    if x < -140:
+        x = 40
+    display.text('Viten filmfestival'.upper(), x, 0, 1)
+    display.show()
 ```

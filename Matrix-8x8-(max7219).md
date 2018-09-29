@@ -75,7 +75,16 @@ scroll('EDC 2018')
 
 ## Gravity
 ```python
-def jump(text):
+
+def draw_circle(x, y):
+    display.fill(0)
+    display.pixel(x+1, y, 1)
+    display.pixel(x-1, y, 1)
+    display.pixel(x, y+1, 1)
+    display.pixel(x, y-1, 1)
+    display.show()
+
+def jump():
     y = -2
     velocity = 0
     while True:
@@ -83,13 +92,13 @@ def jump(text):
         y += -velocity
         inty = int(round(y))
         velocity -= 0.00981
-        if inty > 26:
-            velocity = -velocity*.9
-            inty = y = 26
-        time.sleep(0.01)
-        display.fill(0)
-        display.text(text, inty, 0, 1)
-        display.show()
+        if inty > 31:  # hit ground -> flip velocity around
+            velocity = -velocity*.8  # 20% energy lost in bounce
+            inty = y = 31
+        if inty > 29 and abs(velocity) < 0.01:  # ball is at rest
+            break
+        time.sleep(0.001)
+        draw_circle(inty, 4)
 
-jump('.')
+jump()
 ```

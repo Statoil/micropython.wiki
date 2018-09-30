@@ -116,12 +116,14 @@ def draw_matrix(lst):
             display.pixel(i, 8-j-1, 1 - (j >= lst[i]))
     display.show()
 
+# some startup-art
 lst = [ abs(8 - (i%16)) for i in range(32) ]
 for i in range(100):
     draw_matrix(lst[(i%32):] + lst[:(i%32)])
     time.sleep(0.01)
 display.fill(0)
 display.show()
+# end startup-art
 
 ### END 8x8 MATRIX
 

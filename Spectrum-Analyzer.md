@@ -87,8 +87,9 @@ while True:
 
 If you put this entire section as `main.py` you get a spectrum analyzer!
 
-```python
+**Beware** that it might be a bit hard to continue working with a `main.py` without any exit strategy.
 
+```python
 import time
 from cmath import exp, pi
 import max7219
@@ -104,12 +105,21 @@ CS   = Pin(18)  # cable select
 
 spi  = SPI(-1, 10000000, miso=MISO, mosi=MOSI, sck=SCK)
 display = max7219.Matrix8x8(spi, CS, 4)
+display.brightness(15)
+display.fill(0)
 
 def draw_matrix(lst):
     for i in range(len(lst)):
         for j in range(8):
             display.pixel(i, 8-j-1, 1 - (j >= lst[i]))
     display.show()
+
+lst = [ abs(8 - (i%16)) for i in range(32) ]
+for i in range(100):
+    draw_matrix(lst[(i%32):] + lst[:(i%32)])
+    time.sleep(0.01)
+display.fill(0)
+display.show()
 
 ### END 8x8 MATRIX
 
@@ -149,7 +159,7 @@ vals = [0 for _ in range(64)]
 
 while True:
     for i in range(64):
-        #time.sleep(0.001)
+        time.sleep(0.001)
         vals[i] = read_mic()
 
     #now = time.ticks_ms()

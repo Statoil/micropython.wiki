@@ -1,5 +1,7 @@
 This is a very slow and poorly implemented spectrum analyzer.
 
+![Spectrum Analyzer connected with music source](https://raw.githubusercontent.com/Statoil/micropython/master/assets/spectrum-analyzer.jpg)
+
 The code consists of, let's say, four parts
 * 8x8 matrix code
 * microphone code

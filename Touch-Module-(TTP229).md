@@ -14,7 +14,10 @@ i2c = I2C(sda=Pin(23), scl=Pin(16))
 touch_i2c_address = 87
 touch_data = i2c.readfrom(touch_i2c_address,2) # read two bytes from touch module address
 touch_array = ustruct.unpack('>H', touch_data)[0] # unpack the two bytes into '>H' (unsigned short,big endian)
-print(bin(touch_array))
+print(bin(touch_array)) # bin() print the binary representation
 ```
 
-[ustruct](https://docs.python.org/3.5/library/struct.html) is a great package for converting bytes to [C structs](https://docs.python.org/3.5/library/struct.html#format-characters) such as integer, long, float, double, etc.
+### Explanation
+
+- [ustruct](https://docs.python.org/3.5/library/struct.html) is a great package for converting bytes to [C structs](https://docs.python.org/3.5/library/struct.html#format-characters) such as integer, long, float, double, etc.
+- *bin()* returns the binary representation of a number, in this case reflecting the touched (1) and untouched (0) pins

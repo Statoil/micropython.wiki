@@ -20,4 +20,4 @@ print(bin(touch_array)) # bin() print the binary representation
 ### Explanation
 
 - [ustruct](https://docs.python.org/3.5/library/struct.html) is a great package for converting bytes to [C structs](https://docs.python.org/3.5/library/struct.html#format-characters) such as integer, long, float, double, etc.
-- *bin()* returns the binary representation of a number, in this case reflecting the touched (1) and untouched (0) pins
+- **bin()** returns the binary representation of a number, in this case reflecting the touched (1) and untouched (0) pins

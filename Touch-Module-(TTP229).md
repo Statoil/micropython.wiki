@@ -11,6 +11,10 @@ i2c = I2C(sda=Pin(23), scl=Pin(16))
 ```
 
 ```
-touch_array = ustruct.unpack('>H', i2c.readfrom(87,2))[0]
+touch_i2c_address = 87
+touch_data = i2c.readfrom(touch_i2c_address,2) # read two bytes from touch module address
+touch_array = ustruct.unpack('>H', touch_data)[0] # unpack the two bytes into '>H' (unsigned short,big endian)
 print(bin(touch_array))
 ```
+
+[ustruct](https://docs.python.org/3.5/library/struct.html) is a great package for converting bytes to [C structs](https://docs.python.org/3.5/library/struct.html#format-characters) such as integer, long, float, double, etc.

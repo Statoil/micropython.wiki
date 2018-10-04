@@ -3,7 +3,6 @@ This is the **µPong** game.  It uses one 4x8x8 (or 32x8) LED board together wit
 The pins in use are
 ```python
 # LED
-MISO = Pin(16)  # not in use -- master in slave out
 MOSI = Pin(17)  # master out slave in
 SCK  = Pin(19)  # clock
 CS   = Pin(18)  # cable select

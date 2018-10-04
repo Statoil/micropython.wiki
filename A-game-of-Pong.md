@@ -1,5 +1,4 @@
 ```python
-
 import math
 import time
 from random import randint
@@ -70,13 +69,15 @@ def show_score(game):
 
 SDA = 33
 SCL = 23
-
 i2c = I2C(sda=Pin(SDA), scl=Pin(SCL))
 
-def pos(touch_array):
+def human_pad():
+    """Return [0,7] or None"""
     touch_array = ustruct.unpack('>H', i2c.readfrom(87,2))[0]
-    post = str(bin(touch_array))[3:]
-    return [i for i in range(len(post)) if post[i] == '1']
+    for i in range(15):
+        if touch_array & (1<<i):
+            return i//2
+    return None
 
 ### END CAPACITATIVE
 
@@ -131,7 +132,6 @@ class Pong(object):
             self.vector[1] = -abs(self.vector[1])*1.2
         elif ball[0] == 30 and ball[1] == self.right_pad + 1:
             self.vector[1] =  abs(self.vector[1])*1.2
-        print(self.vector)
 
     def _collision_detection(self):
         if self.ball[0] <= 1 and abs(self.ball[1] - self.left_pad) < 2:
@@ -165,13 +165,10 @@ class Pong(object):
         else:
             self.right_pad = min(6, max(self.right_pad + randint(-1,1), 1))
 
-        if int(self.ball[0]) % 2 == 0:  # easy/medium/hard = 4/3/2
-            if self.left_pad > self.ball[1] + 2:
-                self.left_pad -= 1
-            elif self.left_pad < self.ball[1] - 2:
-                self.left_pad += 1
-        else:
-            self.left_pad = min(6, max(self.left_pad + randint(-1,1), 1))
+        if int(self.ball[0]) % 2 == 0:  # every so often
+            y = human_pad()
+            if y is not None:
+                self.left_pad = y
 
     def update(self):
         self._ai()
@@ -184,8 +181,6 @@ class Pong(object):
     def __repr__(self):
         return 'Pong({}\t{}\t{}\t{})'.format(self.left_pad, self.right_pad, self.ball, self.vector)
 
-show_board(Pong())
-
 def play():
     game = Pong()
     while max(game.the_score) < 10:
@@ -193,6 +188,7 @@ def play():
         show_board(game)
         time.sleep(0.05)
 
+show_board(Pong())
+time.sleep(1)
 play()
-
 ```

@@ -1,3 +1,22 @@
+This is the **µPong** game.  It uses one 4x8x8 (or 32x8) LED board together with a capacitive touch module.
+
+The pins in use are
+```python
+# LED
+MISO = Pin(16)  # not in use -- master in slave out
+MOSI = Pin(17)  # master out slave in
+SCK  = Pin(19)  # clock
+CS   = Pin(18)  # cable select
+
+# CAPACITIVE
+SDA = Pin(33)
+SCL = Pin(23)
+i2c = I2C(sda=SDA, scl=SCL)
+```
+
+
+## µPong
+
 ```python
 import math
 import time
@@ -11,7 +30,6 @@ import max7219
 
 
 ### 8x8 MATRIX
-
 MISO = Pin(16)  # not in use -- master in slave out
 MOSI = Pin(17)  # master out slave in
 SCK  = Pin(19)  # clock
@@ -61,15 +79,20 @@ def show_score(game):
     display.fill(0)
     display.show()
 
+def countdown():
+    for i in range(10, -1, -1):
+        display.fill(0)
+        display.text('{}'.format(i), 10, 0, 1)
+        display.show()
+        time.sleep(0.2)
 ### END 8x8 MATRIX
 
 
+
 ### CAPACITIVE
-
-
-SDA = 33
-SCL = 23
-i2c = I2C(sda=Pin(SDA), scl=Pin(SCL))
+SDA = Pin(33)
+SCL = Pin(23)
+i2c = I2C(sda=SDA, scl=SCL)
 
 def human_pad():
     """Return [0,7] or None"""
@@ -78,14 +101,12 @@ def human_pad():
         if touch_array & (1<<i):
             return i//2
     return None
-
 ### END CAPACITATIVE
 
 
 
 
 ### START GAME
-
 class Pong(object):
     def __init__(self):
         self.left_pad = 4
@@ -165,10 +186,9 @@ class Pong(object):
         else:
             self.right_pad = min(6, max(self.right_pad + randint(-1,1), 1))
 
-        if int(self.ball[0]) % 2 == 0:  # every so often
-            y = human_pad()
-            if y is not None:
-                self.left_pad = y
+        y = human_pad()
+        if y is not None:
+            self.left_pad = y
 
     def update(self):
         self._ai()
@@ -181,6 +201,7 @@ class Pong(object):
     def __repr__(self):
         return 'Pong({}\t{}\t{}\t{})'.format(self.left_pad, self.right_pad, self.ball, self.vector)
 
+
 def play():
     game = Pong()
     while max(game.the_score) < 10:
@@ -188,7 +209,8 @@ def play():
         show_board(game)
         time.sleep(0.05)
 
+countdown()
 show_board(Pong())
-time.sleep(1)
+time.sleep(0.5)
 play()
 ```

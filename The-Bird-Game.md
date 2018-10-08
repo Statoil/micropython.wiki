@@ -31,8 +31,8 @@ def show_board(game):
     for idx, height in enumerate(game.world):
         display.line(idx, 8, idx, 8-height, 1)
 
-    ball = int(round(game.ball[0])), int(round(game.ball[1]))
-    display.pixel(ball[0], 8-ball[1], 1)
+    bird = int(round(game.bird[0])), int(round(game.bird[1]))
+    display.pixel(bird[0], 8-bird[1], 1)
     display.show()
 
 
@@ -49,9 +49,17 @@ def show_score(score):
     display.show()
     time.sleep(0.2)
 
-    for i in range(10):
+    for i in range(6):
         display.fill(0)
         txt = 'bird' if 1-(i%2) else 'game'
+        display.text(txt, 0, 0, 1)
+        display.show()
+        time.sleep(0.2)
+
+def show_press_play():
+    for i in range(6):
+        display.fill(0)
+        txt = 'press' if 1-(i%2) else 'play'
         display.text(txt, 0, 0, 1)
         display.show()
         time.sleep(0.2)
@@ -78,7 +86,7 @@ def human_pad():
     touch_array = ustruct.unpack('>H', i2c.readfrom(87,2))[0]
     for i in range(16):
         if touch_array & (1<<i):
-            return (15-i)/15.0
+            return (1+15-i)/15.0
     return None
 ### END CAPACITATIVE
 
@@ -90,39 +98,38 @@ GRAVITY = -0.0981
 class Bird(object):
     def __init__(self):
         self.tick = 0
-        self.ball = [0,0]
+        self.bird = [0,0]
         self.vector = [0,0]
-        self.the_score = 0
         self.world = [0 for _ in range(32)]
         self._start()
 
     def _start(self):
-        self.ball = [4,4]
+        self.bird = [4,4]
         self.vector = [1.0, -GRAVITY]
 
     def _update_world(self):
         for i in range(1,32):
             self.world[i-1] = self.world[i]
         if randint(0, 100) > 95:
-            self.world[31] = int(math.log(randint(1, 150)))
+            self.world[31] = int(math.log(randint(1, 200)))
         else:
             self.world[31] = 0
 
     def collision_detection(self):
-        ballx = 4
-        bally = self.ball[1]
-        if self.world[ballx] >= bally:
-            return bally
+        birdx = 4
+        birdy = self.bird[1]
+        if self.world[birdx] >= birdy:
+            return birdy
         return 0
 
     def update(self):
         self._update_world()
         self.tick += 1
         h = human_pad()
-        #self.ball[0] += self.vector[0]
-        self.ball[1] += self.vector[1]
-        if self.ball[1] <= 2:
-            self.ball[1] = 2
+        #self.bird[0] += self.vector[0]
+        self.bird[1] += self.vector[1]
+        if self.bird[1] <= 2:
+            self.bird[1] = 2
             self.vector[1] = 0.
         if self.vector[1] == 0. and h is not None:
             self.vector[1] += h
@@ -135,7 +142,7 @@ class Bird(object):
         return None
 
     def __repr__(self):
-        return 'Bird({}\t{})\n\t{}'.format(self.ball, self.vector, self.world)
+        return 'Bird({}\t{})\n\t{}'.format(self.bird, self.vector, self.world)
 
 
 def play():
@@ -146,10 +153,13 @@ def play():
         if t is not None:
             break
         show_board(game)
-        time.sleep(0.05)
+        time.sleep(0.03)
     show_score(t/10.0)
 
-countdown()
-play()
-
+while True:
+    countdown()
+    play()
+    while human_pad() is None:
+        time.sleep(1.0)
+        show_press_play()
 ```

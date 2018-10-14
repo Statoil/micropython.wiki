@@ -1,3 +1,26 @@
+![Equinor Logo on SSD1351](https://raw.githubusercontent.com/Statoil/micropython/master/assets/equinor-display.jpg)
+
+
+This page shows you how to connect the [SSD1351 128x128 px OLED display](https://www.aliexpress.com/item/1-5-inch-7PIN-Full-Color-OLED-module-Display-Screen-SSD1351-Drive-IC-128-RGB-128/32793875682.html?spm=a2g0s.9042311.0.0.27424c4dLlEe5h) to your MicroPython controller.
+
+A brief summary is here (and remember to install `ssd1351` first)
+
+```python
+MISO = Pin(18)  # NOT IN USE
+MOSI = Pin(19)  # SDA
+SCK  = Pin(5)   # SCL
+RST  = Pin(23)  # RES
+DC   = Pin(25)  # DC
+CS   = Pin(4)   # CS
+
+spi = SPI(2, 14500000, miso=MISO, mosi=MOSI, sck=SCK)
+
+display = Display(spi, rst=RST, dc=DC, cs=CS)
+```
+
+
+## Code to display logo
+
 ```python
 
 from machine import Pin, SPI, ADC
@@ -59,8 +82,3 @@ def equinor():
 
 equinor()
 ```
-
-
-![SSD1351](https://ae01.alicdn.com/kf/HTB14spsnbsTMeJjSszhq6AGCFXaZ/dongutec-1-5-inch-7PIN-Full-Color-OLED-module-Display-Screen-SSD1351-Drive-IC-128-RGB.jpg_640x640.jpg)
-
-[Product page](https://www.aliexpress.com/item/1-5-inch-7PIN-Full-Color-OLED-module-Display-Screen-SSD1351-Drive-IC-128-RGB-128/32793875682.html?spm=a2g0s.9042311.0.0.27424c4dLlEe5h)

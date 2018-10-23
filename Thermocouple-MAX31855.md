@@ -4,16 +4,12 @@ The MAX31855 driver is from [thesheep/micropython-max31855 at bitbucket.org](htt
 
 
 ```python
-
 import ustruct
-import time
 from machine import Pin, SPI
-
 
 miso = Pin(18, Pin.OUT)  # D0
 cs = Pin(19, Pin.OUT)    # CS
 sck = Pin(16, Pin.OUT)   # CLK
-
 
 class MAX31855:
     def __init__(self, spi, cs):
@@ -21,12 +17,12 @@ class MAX31855:
         self.cs = cs
         self.data = bytearray(4)
 
-    def read(self, internal=False, raw=False):
-        self.cs.value(0) # low()
+    def read(self, internal=False):
+        self.cs.value(0)
         try:
             self.spi.readinto(self.data)
         finally:
-            self.cs.value(1)  # high()
+            self.cs.value(1)
         if self.data[3] & 0x01:
             raise RuntimeError("thermocouple not connected")
         if self.data[3] & 0x02:
@@ -38,18 +34,9 @@ class MAX31855:
         temp, refer = ustruct.unpack('>hh', self.data)
         refer >>= 4
         temp >>= 2
-        if raw:
-            if internal:
-                return temp, refer
-            return temp
-        if internal:
-            return temp / 4, refer * 0.0625
-        return temp / 4
+        return refer * 0.0625 if internal else temp * 0.25
 
-
-
-spi = SPI(1, baudrate=1000000, sck=sck, miso=miso)
-data = MAX31855(spi, cs)
-
-print(data.read())
+spi = SPI(1, baudrate=10**5, sck=sck, miso=miso)
+tc = MAX31855(spi, cs)
+print(tc.read())
 ```

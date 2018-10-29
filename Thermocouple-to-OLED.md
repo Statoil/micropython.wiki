@@ -8,7 +8,7 @@ from max31855 import MAX31855 as TC
 from ssd1351 import Display, color565
 from xglcd_font import XglcdFont
 
-SLEEP = 8.5  # seconds
+SLEEP = 9.5  # seconds
 FONT = XglcdFont('Unispace12x24.c', 12, 24)
 
 def timestamp():
@@ -39,7 +39,6 @@ first = tc.read()
 
 print('T: %.2f' % first)
 
-# these two are used to hold the last 10 and 100 for average
 data10  = [first for _ in range(10)]
 data100 = [first for _ in range(100)]
 

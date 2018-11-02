@@ -8,9 +8,7 @@ These are the ESP32 devboard that I have tried and would recommend:
 
 ## With 4MB ekstra RAM
 
-### TTGO T8 V1.3 ESP32 4MB PSRAM
-[Product page](https://bit.ly/2Pw9xAT)
+[TTGO T8 V1.3](https://bit.ly/2Pw9xAT)
 
-### Lolin D32 Pro
-[Product page](https://bit.ly/2SFWpYD)
+[Lolin D32 Pro](https://bit.ly/2SFWpYD)
 

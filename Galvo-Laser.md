@@ -1,4 +1,3 @@
-![galvo](https://drive.google.com/open?id=1Lm9KC5ytSo1SNdqjde-JyukYjfbiHvcU)
 
 ```
 import os

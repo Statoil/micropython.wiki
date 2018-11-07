@@ -1,3 +1,5 @@
+![galvo](https://drive.google.com/open?id=1Lm9KC5ytSo1SNdqjde-JyukYjfbiHvcU)
+
 ```
 import os
 os.sdconfig(os.SDMODE_SPI, clk=18, mosi=23, miso=19, cs=4)
